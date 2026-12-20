@@ -1,50 +1,128 @@
-# Welcome to your Expo app 👋
+# PontoCerto
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Aplicativo mobile para registro e gerenciamento de jornada de trabalho.**
 
-## Get started
+O PontoCerto é uma aplicação desenvolvida para simplificar o controle de ponto de funcionários, permitindo registrar horários de entrada, saída e intervalos, acompanhar jornadas e organizar informações relacionadas à rotina de trabalho.
 
-1. Install dependencies
+O projeto busca oferecer uma alternativa prática aos controles manuais, combinando uma interface mobile intuitiva, armazenamento local e sincronização de dados com Firebase.
 
-   ```bash
-   npm install
-   ```
+## Funcionalidades
 
-2. Start the app
+- **Registro de jornada:** controle dos horários de entrada, saída para intervalo, retorno do intervalo e saída final.
+- **Gestão de funcionários:** cadastro e organização dos colaboradores.
+- **Controle de acesso:** diferenciação entre usuários e administradores.
+- **Histórico de registros:** consulta às marcações de ponto realizadas.
+- **Relatórios:** geração de documentos em PDF e exportação de dados em CSV.
+- **Configuração de jornada:** gerenciamento de parâmetros relacionados ao controle de ponto e intervalos.
+- **Organização por empresa:** estrutura de dados associada ao contexto da empresa e dos seus funcionários.
+- **Persistência local:** armazenamento dos dados no dispositivo para acesso e gerenciamento.
+- **Sincronização e backup:** integração com Firebase para autenticação e persistência remota dos dados.
 
-   ```bash
-   npx expo start
-   ```
+## Tecnologias utilizadas
 
-In the output, you'll find options to open the app in a
+### Front-end e mobile
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+| Tecnologia | Aplicação |
+|---|---|
+| React Native | Desenvolvimento da interface mobile |
+| Expo SDK 54 | Ambiente de desenvolvimento e execução |
+| TypeScript | Tipagem estática e organização do código |
+| Expo Router | Navegação baseada em arquivos |
+| React Navigation | Estrutura de navegação |
+| AsyncStorage | Persistência local de dados |
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Backend e serviços
 
-## Get a fresh project
+| Tecnologia | Aplicação |
+|---|---|
+| Firebase | Serviços de backend e integração com a aplicação |
+| Firebase Authentication | Autenticação de usuários |
+| Cloud Firestore | Persistência e sincronização de dados |
 
-When you're ready, run:
+### Bibliotecas complementares
 
-```bash
-npm run reset-project
+- Expo Camera
+- Expo Location
+- Expo Notifications
+- Expo File System
+- Expo Print
+- Expo Sharing
+- React Native NetInfo
+
+## Arquitetura
+
+O PontoCerto utiliza uma arquitetura mobile com persistência local e integração com serviços Firebase.
+
+```mermaid
+flowchart TD
+    A[Aplicativo React Native] --> B[Expo Router]
+    B --> C[Interface e regras da aplicação]
+    C --> D[AsyncStorage]
+    C --> E[Firebase Authentication]
+    C --> F[Cloud Firestore]
+    C --> G[Relatórios PDF e CSV]
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Essa estrutura permite combinar acesso local aos dados com serviços remotos de autenticação e persistência, mantendo a aplicação organizada em módulos.
 
-## Learn more
+## Como executar o projeto
 
-To learn more about developing your project with Expo, look at the following resources:
+### Pré-requisitos
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- Node.js
+- npm
+- Git
+- Android Studio ou dispositivo Android
+- Expo CLI / Expo
 
-## Join the community
+### 1. Clonar o repositório
 
-Join our community of developers creating universal apps.
+```bash
+git clone https://github.com/PH-Palmito/PontoCerto.git
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Entre na pasta do projeto:
+
+```bash
+cd PontoCerto
+```
+
+### 2. Instalar as dependências
+
+```bash
+npm install
+```
+
+### 3. Configurar o Firebase
+
+Configure um projeto Firebase e habilite os serviços utilizados pela aplicação.
+
+Verifique as configurações de conexão do Firebase no código antes de executar o aplicativo.
+
+### 4. Iniciar o ambiente de desenvolvimento
+
+```bash
+npx expo start
+```
+
+Após iniciar o servidor, utilize as opções disponíveis no Expo para executar a aplicação em um dispositivo ou emulador compatível.
+
+### Comandos disponíveis
+
+| Comando | Descrição |
+|---|---|
+| `npm start` | Inicia o Expo |
+| `npm run android` | Executa o projeto no Android |
+| `npm run ios` | Executa o projeto no iOS |
+| `npm run web` | Inicia a versão web |
+| `npm run lint` | Executa a verificação de código |
+
+## Objetivo do projeto
+
+Desenvolver uma solução mobile para facilitar o registro e acompanhamento da jornada de trabalho, reduzindo a dependência de controles manuais e centralizando informações importantes sobre os horários dos colaboradores.
+
+O projeto também explora conceitos de desenvolvimento mobile, persistência de dados, autenticação, integração com serviços cloud e geração de relatórios.
+
+## Status
+
+Projeto em desenvolvimento.
